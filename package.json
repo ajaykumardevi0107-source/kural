@@ -1,0 +1,14 @@
+{
+  "name": "kural",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:worker": "npm --workspace=@kural/worker run dev",
+    "dev:control": "npm --workspace=@kural/control run dev",
+    "build": "npm --workspace=@kural/worker run build && npm --workspace=@kural/control run build",
+    "typecheck": "npm --workspace=@kural/worker run typecheck && npm --workspace=@kural/control run typecheck"
+  }
+}

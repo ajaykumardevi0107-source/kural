@@ -1,0 +1,1 @@
+"""KURAL Backend Modular Monolith."""

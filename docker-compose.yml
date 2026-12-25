@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: kural_dev_password
+      POSTGRES_DB: kural
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./backend/database/migrations:/docker-entrypoint-initdb.d:ro
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.backend
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.frontend
+      args:
+        APP_NAME: worker
+    ports:
+      - "3000:3000"
+
+  control:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.frontend
+      args:
+        APP_NAME: control
+    ports:
+      - "3001:3000"
